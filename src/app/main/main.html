@@ -1,0 +1,40 @@
+<h2>Guía de TV — TVMaze</h2>
+
+<input type="text" [(ngModel)]="query" placeholder="Buscar..." />
+<button (click)="search()">Buscar</button>
+
+<br><br>
+
+<table border="1" cellpadding="10" width="100%">
+  <thead>
+    <tr>
+      <th>Imagen</th>
+      <th>Nombre</th>
+      <th>Rating</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let show of results" 
+        [style.background]="getColor(show.rating)">
+      
+      <td>
+        <img *ngIf="show.image" [src]="show.image" width="80">
+        <span *ngIf="!show.image">Sin imagen</span>
+      </td>
+
+      <td>{{ show.name }}</td>
+
+      <td>
+        {{ show.rating !== null ? show.rating : 'Sin calificar' }}
+      </td>
+
+      <td>
+        <button (click)="toggleWatch(show)">
+          {{ isInWatchlist(show.id) ? 'Dejar de seguir' : 'Seguir' }}
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
